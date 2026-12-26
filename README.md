@@ -39,21 +39,6 @@ Each threshold is the lowest confidence at which auto-routed messages reach 97% 
 
 ![Full results page](assets/screenshots/results_full.png)
 
-**What I found:**
-
-- **The keyword baseline is hard to beat.** Banking77's intents differ by specific words ("pending" vs "failed", "top up" vs "transfer"). TF-IDF over words and word pairs matches them exactly and beats both course models on its own.
-- **The course lesson didn't hold here.** The assignment shows that averaged GloVe vectors generalise well from little data. Against a tuned keyword model on this task they don't: the word average is weaker at *every* training size, including 5 examples per intent (45% vs 55%). Averaging blurs exactly the words that separate intents.
-- **The LSTM reads words in order and needs more data.** It's the weakest model with 5 examples per intent (30%), ties the word average at 20, and with all the data reaches 86.2%. That's far better than the average, but still below TF-IDF.
-- **They make different mistakes, so the best router uses both.** Averaging the two models' probabilities (20% LSTM) beats TF-IDF alone. It fixes 94 test messages the baseline gets wrong and breaks 54, which is statistically significant (exact McNemar test, p = 0.001). At its threshold it handles 97.8% of messages automatically and sends the other 2.2% to a person.
-
-| Labelled examples per intent | 5 | 10 | 20 | 50 | all (≈116) |
-|---|---|---|---|---|---|
-| TF-IDF baseline | 54.9% | 67.8% | 77.6% | 85.2% | 89.1% |
-| Word average (V1) | 45.2% | 57.0% | 64.6% | 73.4% | 77.7% |
-| LSTM (V2) | 30.4% | 53.8% | 64.5% | 79.6% | 86.2% |
-
-<sub>Intent accuracy on the test set. TF-IDF and V1 are averaged over 3 random subsets; the LSTM is one run per size.</sub>
-
 ## How it works
 
 ```
@@ -67,13 +52,6 @@ message ─► tokenise ─► GloVe 50-d word vectors ─┬─► average ─�
                                    ▼
           sum per team ─► most likely team ─► confidence ≥ threshold ? auto-route : send to a person
 ```
-
-- **Models from the assignment.** `sentence_to_avg`, `sentences_to_indices`, `pretrained_embedding_layer` and `Emojify_V2` follow the course exercises. Two deliberate changes are documented in the code. V1 trains with vectorised mini-batch Adam (the exercise's per-example loop takes hours on 10,000 sentences × 77 classes); the original `model()` is kept for reference and tested. V2 pads sentences at the *front*, so the final LSTM state comes right after the last real word. Keras masking would be the alternative, but in Keras 3 the mask doesn't survive the Dropout between the two LSTMs.
-- **Routing by team, not by intent.** The app adds up the probabilities of all intents in each team and routes to the strongest team. "Card arrival 30% + card delivery estimate 30%" is a confident Cards case, even though no single intent is.
-- **Knowing when to ask a person.** The threshold is calibrated on validation data (see Results). The *How much can be automated safely?* chart shows the whole trade-off for each engine.
-- **Explanations.** Each word is removed in turn and the drop in the chosen intent's probability is measured (occlusion). This works the same way for every engine, the combined one included.
-- **No TensorFlow in the app.** The LSTM forward pass and the TF-IDF scorer are re-implemented in NumPy from the exported weights (matching Keras to within 1.3 × 10⁻⁶ and scikit-learn exactly on accuracy). The app needs only NumPy, Matplotlib and PyQt6.
-- **Teaching an intent.** The frozen LSTM turns each message into a 128-number summary. A new row is added to the output layer and only that layer is fine-tuned on Banking77 plus the new examples. Each retraining takes about 2 s, after a one-time ~15 s pass over the training data. On 5 hand-written paraphrases of a "savings and interest" intent it routes 3 to the new team and leaves both control messages alone. That's an illustration, not a benchmark. An earlier version that retrained the word-average model instead managed 1 of 5.
 
 ## Get it running
 
