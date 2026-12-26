@@ -1,0 +1,61 @@
+message,true_intent
+Is there a fee for transfer top-up?,top_up_by_bank_transfer_charge
+Can I give a second card to my daughter?,getting_spare_card
+"If I use a European bank card for top up, Do I get charged?",top_up_by_card_charge
+Some idiot stole my card.,lost_or_stolen_card
+I have been charged a fee for paying with card,card_payment_fee_charged
+What is the extra  €1 fee in my statement,extra_charge_on_statement
+Does it cost money for currency exchange services?,exchange_charge
+Can you tell me where I can order a virtual card?,getting_virtual_card
+Help my verify my id.,unable_to_verify_identity
+My password isn't being accepted and I need to reset it.,passcode_forgotten
+How can I top up with cash?,top_up_by_cash_or_cheque
+Cancel my last transfer,cancel_transfer
+How come I can't take money out of the ATM?,declined_cash_withdrawal
+Where can I find the top-up verification code?,verify_top_up
+"I did a top-up, but I'm not seeing it in my wallet yet.",topping_up_by_card
+How can I check the source of my fund?,verify_source_of_funds
+Help me.  My card doesn't work.,card_not_working
+Which forms of currency are accepted?,supported_cards_and_currencies
+I don't understand why it says I have to verify the top-up.,verify_top_up
+Can I get a mastercard?,visa_or_mastercard
+I'm not quite understanding why my cash withdrawal is showing as pending.,pending_cash_withdrawal
+Are there any specific ATMs that this card can be used at?,atm_support
+"i want to close an account but im not sure about setting up a new one in the future, what do you recommend",terminate_account
+Are cheques accepted to my account? Mine didn't seem to work.,balance_not_updated_after_cheque_or_cash_deposit
+Is there a limit for top-ups?,top_up_limits
+"Please help me get a new card, I reside in the United States.",country_support
+If I transfer money from my bank to top-up my account will I be charged?,top_up_by_bank_transfer_charge
+Can I dispute a payment even if I notice it several weeks after it was made?,direct_debit_payment_not_recognised
+I don't recall making that payment?,card_payment_not_recognised
+Why does my top up say still pending when I used my card to do it.,pending_top_up
+Is there a way to reset my passcode?,passcode_forgotten
+how do i add money with my apple watch,apple_pay_or_google_pay
+My transfer will not go through.,failed_transfer
+How do I deal with a stolen card?,lost_or_stolen_card
+Why am I being charged twice fro a restaurant?,transaction_charged_twice
+"I show another charge on my card from when I used it, why?",card_payment_fee_charged
+do the details of my profile have to match my documents,verify_my_identity
+How do I transfer funds from my American Express into my account?,supported_cards_and_currencies
+When will I see the cash I deposited this morning as available?,balance_not_updated_after_cheque_or_cash_deposit
+I lost my card,lost_or_stolen_card
+What is a pending payment?,pending_card_payment
+I want to top my account by using a bank transfer. How would that work?,transfer_into_account
+Why is my top up still pending?,pending_top_up
+"Hi! I was wondering if you can help me. I used the city centre ATM to get some cash, but the machine declined my card. My account shows that transaction is still pending. I didn't receive the money, so please cancel that transaction.",pending_cash_withdrawal
+Can you get me my card fast?,card_delivery_estimate
+Are there any sort of fees involved for top of transfers?,top_up_by_bank_transfer_charge
+It wants me to verify the top up. Why?,verify_top_up
+Can I add funds to the card directly from my bank account?,transfer_into_account
+"In receiving cash, the wrong exchange rate was used for my transaction.",wrong_exchange_rate_for_cash_withdrawal
+Do I need to replace my card if it didn't work when I tried to pay contactless at the shop today?,contactless_not_working
+What is the base of the exchange rates?,exchange_rate
+Where can I exchange my money for EUR?,fiat_currency_support
+Where do you support?,country_support
+I think the atm ate my card.,card_swallowed
+I transferred some money but I think it has gotten lost somewhere.,balance_not_updated_after_bank_transfer
+What would make a decline message show up during a transfer?,declined_transfer
+"Hi, I'm buying a flat and I'm trying to get my mortgage to go though. Every time I check I simply get an error message. Is there any way you can help me get this money transferred over. Thanks!",failed_transfer
+What happened to where my top-up was canceled?,top_up_reverted
+How old do my kids have to be to use your service?,age_limit
+for some reason I am having a problem with verifying my identity.,unable_to_verify_identity
