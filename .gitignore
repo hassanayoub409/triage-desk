@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw GloVe download (66 MB). scripts/prepare_embeddings.py rebuilds models/glove50_100k.npz from it.
+data/raw/

@@ -1,0 +1,6 @@
+# Runs the desktop app (no TensorFlow needed: the trained models are evaluated in NumPy).
+numpy==1.26.4
+matplotlib==3.11.2
+# PyQt6 6.8 is the newest release with wheels for macOS 12 (Intel). Newer versions work elsewhere.
+PyQt6>=6.8.1,<6.9
+PyQt6-Qt6>=6.8.2,<6.9
